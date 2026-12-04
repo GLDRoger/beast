@@ -6,7 +6,7 @@ It installs three things:
 
 - **System prompt** ([`home/shared/BEAST.md`](home/shared/BEAST.md)): how I want agents to think and work — tool-agnostic, no personal preferences.
 - **Standing instructions** ([`home/shared/USER.md`](home/shared/USER.md)): installed as global `CLAUDE.md` / `AGENTS.md`. My model routing, brief rules, skills index, permissions, and git/engineering conventions.
-- **Skills**: 8 core workflows (`code`, `frontend`, `writing`, `motion`, `performance`, `security`, `growth`, `media`) plus 48 specialist modules loaded only when a workflow needs them.
+- **Skills**: 8 core workflows (`code`, `frontend`, `writing`, `motion`, `performance`, `security`, `growth`, `media`) plus 49 specialist modules loaded only when a workflow needs them.
 
 Most installed files are symlinks back to this clone (for example, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` both resolve to `home/shared/USER.md`), so `git pull` updates them immediately. Generated prompts (Gemini, Antigravity, Hermes) just need a quick refresh ([Updating](docs/setup.md#updating)).
 

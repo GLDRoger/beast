@@ -82,7 +82,7 @@ Before non-trivial work, read the `SKILL.md` of the workflow that owns the outco
 
 Load `frontend` for every frontend job and anything a user will look at, small fixes included, and pair it with `code` when logic changes too.
 
-Pair `writing` with `unslop` for substantive prose. Other modules to know: `long-work` (multi-stage planning), `ai-features` (evals, caching, model cost), `data-work` (schemas, migrations, SQL), `mobile` (iOS/Android), `explaining`, `statecharts` (draw a flow to judge before coding), `dependency-upgrades`.
+Pair `writing` with `unslop` for substantive prose. Other modules to know: `long-work` (multi-stage planning), `ai-features` (evals, caching, model cost), `data-work` (schemas, migrations, SQL), `mobile` (iOS/Android), `explaining`, `project-account` (client-facing step-by-step account of a project), `statecharts` (draw a flow to judge before coding), `dependency-upgrades`.
 
 Desktop apps (native GUI, not browser): read `agent-desktop` first. Read `t3-preview` before using T3 Code's `preview_*` tools.
 

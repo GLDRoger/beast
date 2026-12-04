@@ -10,7 +10,7 @@ Run `beast skills` to see what's installed, or choose packs with `beast install 
 |---|---:|---|
 | `core` | 8 | The 8 top-level workflows (always installed) |
 | `design` | 10 | Visual and interaction craft, Lottie, 3D scenes, canvas films |
-| `prose` | 7 | Unslop, explaining, docs, changelogs, outreach |
+| `prose` | 8 | Unslop, explaining, docs, changelogs, project accounts, outreach |
 | `product` | 8 | Positioning, pricing, SEO/AEO, validation |
 | `engineering` | 19 | Architecture, review, planning, statecharts, data, AI features, mobile, upgrades |
 | `tooling` | 4 | Agent/runtime diagnostics, T3 preview, headless model calls |

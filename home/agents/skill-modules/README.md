@@ -52,6 +52,7 @@ Which modules are installed depends on the packs chosen with `beast install --pa
 | `cold-email` | writing one cold email, or checking a sending domain's authentication |
 | `cold-outreach-sequence` | planning a multi-touch outreach campaign with a schedule |
 | `explaining` | the user asks what something means, how it works, or why it behaves as it does |
+| `project-account` | the client needs a plain account of how a project was done: numbered steps, the method and reasoning, no tools or history |
 | `readme` | writing, auditing, or improving a README.md |
 | `unslop` | prose or UI reads as machine-generated, or the user asks for an AI-slop cleanup |
 
