@@ -9,7 +9,7 @@ Own the artifact from the supplied material and brief to a usable, inspected out
 
 ## Choose the tool for the artifact
 
-- A film, short, or launch video from a prompt with no existing project: `~/.agents/skill-modules/drawing-canvas-films/SKILL.md`. Every frame is drawn in code, and its look loop checks the frames at full size. Use its treatment step as the creative brief.
+- A film, short, or launch video from a prompt with no existing project: `~/.agents/skill-modules/drawing-canvas-films/SKILL.md`. Every frame is drawn in code, and its look loop checks the frames at full size. Use its treatment step as the creative brief. For a narrated product teaser or launch video, follow its "Narrated product teasers" section: keynote arc, a human voiceover on Gemini TTS, a Lyria score, and a ducked mix.
 - Video production or an existing video project: inspect the project and available media tools; use the established stack and its version-matched documentation.
 - 3D shots inside a film: `~/.agents/skill-modules/3d-scenes/SKILL.md`.
 - Lottie: `~/.agents/skill-modules/text-to-lottie/SKILL.md`.

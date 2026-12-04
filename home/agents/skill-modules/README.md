@@ -35,7 +35,7 @@ Which modules are installed depends on the packs chosen with `beast install --pa
 | `3d-scenes` | the deliverable renders real-time 3D in the browser with three.js or React Three Fiber |
 | `apple-design` | the user asks for Apple-style UI, or you are building gestures, sheets, springs, or momentum |
 | `compact-landing` | the user asks for a narrow, dense, quiet micro-SaaS landing page |
-| `drawing-canvas-films` | a film or animation should be drawn frame by frame on a canvas and rendered to MP4 |
+| `drawing-canvas-films` | a film, animation or narrated product teaser should be drawn frame by frame on a canvas and rendered to MP4 |
 | `redesign-skill` | an existing site works but looks generic and needs its visual quality raised without a rewrite |
 | `review-animations` | existing motion code needs a pass or fail review |
 | `scroll-scenes` | scrolling should drive the story of a page, not just trigger fade-ins |

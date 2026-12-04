@@ -1,0 +1,60 @@
+{
+  "1": [
+    {"style": "casual, mid-story, leaning in", "text": "So-- okay. This morning, one of our suppliers ran late. Two days late, actually."},
+    {"style": "quietly amazed, picking up speed", "text": "And before ANYONE in the office even noticed, Brightline had already worked out which three customers that hits, moved their jobs, and written to each of them."},
+    {"style": "low, amused, savoring it", "text": "All it needs from you <short pause> is one tap."}
+  ],
+  "2": [
+    {"style": "matter-of-fact, brisk, a little weary", "text": "Here's the thing. Every business runs on software that somebody ELSE designed."},
+    {"style": "dry, wry, quick", "text": "And when it doesn't fit, you file a request, and you wait. <short pause> And you wait."},
+    {"style": "quick, exasperated, ticking them off", "text": "Or you work around it. Spreadsheets. Group chats. Somebody's memory."}
+  ],
+  "3": [
+    {"style": "curious, leaning in, brisk", "text": "So what if your software built itself around YOUR business?"},
+    {"style": "firm, clipped, quick", "text": "Not a template. Not a plugin. Yours."},
+    {"style": "proud, warm, smiling", "text": "This is Brightline."}
+  ],
+  "4": [
+    {"style": "upbeat, casual, showing a friend", "text": "You just-- you just say what you need."},
+    {"style": "relaxed, thinking aloud, brisk", "text": "Keep track of the tools we lend out, and remind me when one's overdue."},
+    {"style": "delighted, quick", "text": "And there it is. Your own screen, built in seconds. No feature request. No developer. <short pause> None."}
+  ],
+  "5": [
+    {"style": "fair, shrugging it off", "text": "Now, okay, plenty of apps can make a list."},
+    {"style": "excited, leaning in", "text": "But watch. Watch this."},
+    {"style": "clear, brisk, dictating", "text": "When a supplier says a delivery is late, find every order it touches, push those jobs back, and draft a note to each customer, for me to approve."},
+    {"style": "building excitement, rising", "text": "Your email, your orders, your schedule, your customers-- all connected, by ONE sentence."},
+    {"style": "quiet, certain, satisfied", "text": "It just works."}
+  ],
+  "6": [
+    {"style": "warm, reframing", "text": "And it's not one assistant. It's-- it's a team."},
+    {"style": "brisk, energetic, ticking them off", "text": "Finance chases what you're owed. Social plans your week. Chief of staff keeps everybody moving."},
+    {"style": "amused, a little wonder", "text": "And, um, they talk to EACH OTHER, so you don't have to."},
+    {"style": "plain, offhand", "text": "All on the AI you already pay for."}
+  ],
+  "7": [
+    {"style": "confiding, leaning in, quick", "text": "Okay. Here's the part nobody else does."},
+    {"style": "clear, brisk, certain", "text": "Once it's built, it doesn't need AI to run. It runs on rules."},
+    {"style": "punchy, emphatic", "text": "The same answer, every time. For free."},
+    {"style": "rhythmic, satisfied, brisk", "text": "The AI builds. The rules work. And you see EXACTLY what you spend."}
+  ],
+  "8": [
+    {"style": "serious, reassuring", "text": "And nothing that matters happens without you."},
+    {"style": "steady, counting them off", "text": "Money. Messages to the outside world. Who gets access. That's one tap, with Face ID."},
+    {"style": "relaxed, easy", "text": "Everything else just runs. And anything-- anything-- can be undone."}
+  ],
+  "9": [
+    {"style": "brisk, rhythmic", "text": "It's on your phone. On your desktop. In your browser."},
+    {"style": "emphatic, smiling", "text": "Not three apps. ONE Brightline."},
+    {"style": "grounded, proud", "text": "On your own server, with code anyone can read."}
+  ],
+  "10": [
+    {"style": "playful, a grin, full voice", "text": "Oh-- and one more thing."},
+    {"style": "intrigued, building, brisk", "text": "When a screen isn't enough, your agents can change Brightline ITSELF."},
+    {"style": "measured, clear, steady", "text": "On a copy. Tested. Shown to you, before and after."},
+    {"style": "firm, warm", "text": "And published only when YOU say so."}
+  ],
+  "11": [
+    {"style": "warm, proud, landing it", "text": "Brightline. Software that builds itself around your business."}
+  ]
+}
