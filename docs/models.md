@@ -2,7 +2,7 @@
 
 [USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 12, 2026.
 
-GPT-6.3 Astra owns delivery at medium effort. A settings page with an API stays with Astra. For a new visual identity, Fable or Mythos sets direction, Opus creates the design, and Neon critiques the rendered result. Neon also handles performance optimization. Haiku collects evidence or runs mechanical checks. Astra evaluates the evidence and finishes the work. For an independent technical verdict on Astra's work, use Fable or Mythos.
+GPT-6.3 Astra owns delivery at high effort. Small tasks stay solo. Medium tasks get an independent challenge; large tasks get competing approaches and a fresh final review. Use high for all workers, including Haiku. Neon and Opus are general peers except for design and 3D creation, which go to Opus. A settings page with an API stays with Astra. For a new visual identity, Fable or Mythos sets direction, Opus creates the design, and Neon critiques the rendered result. Prefer Neon for performance optimization. Haiku collects evidence or runs mechanical checks. Astra evaluates the evidence and finishes the work. For an independent technical verdict on Astra's work, use Fable or Mythos.
 
 Check the live model catalog before delegation. After changing the default, update the CLI examples, run `npm test`, and refresh installed guidance with `beast delegation`. Check project defaults separately: instruction files do not select a thread's starting model.
 

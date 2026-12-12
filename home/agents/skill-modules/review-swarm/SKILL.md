@@ -80,7 +80,7 @@ Select independent lenses that add value for this diff, preserving any panel siz
 
 Choose reviewer models and the way to call them from "Model routing" and "Calling each model" in `~/.agents/AGENTS.md`. Those sections cover T3 Code's `delegate_task`, native subagents and the headless CLIs, and say which model may review whose work. Check which providers and models are actually available before dispatch. If delegation is unavailable or disallowed, review directly and disclose the lack of independence.
 
-Give reviewers the minimum relevant diff/context and read-only access. They must not see one another's findings or mutate the target. The primary owner integrates the results.
+Give reviewers the minimum relevant diff/context and read-only access. They must not see one another's findings or mutate the target. This panel satisfies the standing swarm requirement. The primary owner integrates the results and tests the strongest counterargument. For material disagreement, use a fresh arbiter after the blind reviews, not a vote.
 
 Ask reviewers to prove each behaviour finding with a run against the real code: a failing test, a repro script, or command output showing the wrong result. They run it in their own scratch worktree or temp directory, never in the target. Findings about structure, naming, or design that no run can show are judged on code evidence and say so.
 
