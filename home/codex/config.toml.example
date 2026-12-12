@@ -9,9 +9,9 @@
 # Model is deliberately NOT set here. Availability depends on your account and
 # plan, and a name hardcoded in an example goes stale fast — pick one your CLI
 # actually offers (`codex -m <model>` to try one first).
-# model = "gpt-6.2-sol"
+# model = "gpt-6.3-astra"
 
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 model_reasoning_summary = "detailed"
 
 # The system prompt. OPTIONAL: the `co` shell helper passes this as `-c` overrides, so

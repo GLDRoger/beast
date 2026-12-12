@@ -1,30 +1,16 @@
 # Coding models
 
-My ranking from daily use, updated 21 November 2026. This is the only copy; Jevis links here. The routing table in [`USER.md`](../home/shared/USER.md) follows it directly.
+[USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 12, 2026.
 
-## What each top model is good for
+GPT-6.3 Astra owns delivery at medium effort. A settings page with an API stays with Astra. For a new visual identity, Fable or Mythos sets direction, Opus creates the design, and Neon critiques the rendered result. Neon also handles performance optimization. Haiku collects evidence or runs mechanical checks. Astra evaluates the evidence and finishes the work. For an independent technical verdict on Astra's work, use Fable or Mythos.
 
-Everything in tier A+ and above that I actually reach for:
-
-| Model | Tier | Use it for |
-|---|---|---|
-| Claude Opus 5.5 | SSS | Top tier. User-facing code, 3D, WebGL, motion and animation, open-ended design, and reviewing GPT-6.2 Sol, Muse, and Haiku. |
-| Claude Mythos 5.2 | SSS | Top tier, right alongside Opus 5.5. Directing long projects, architecture, plans, specs, creative direction, hard problems, and high-stakes reviews. Costs twice Opus on a capped allowance, so save it for high-leverage work rather than grunt work. |
-| Claude Fable 5.2 | SSS | Same top tier as Mythos 5.2 and Opus 5.5. Routed right alongside them. |
-| Gemini 4 Neon | SSS | Top tier, right alongside Opus 5.5, Mythos 5.2, and Fable 5.2. Strong across UI, full-stack coding, creative work, direct writing, and reviews. **The only Gemini model worth using.** |
-| GPT-6.2 Sol | SS | Replaces GPT-6.1 Sol. Default for backend, APIs, data, infra, scripts, tests, debugging, refactors, reviewing non-UI code from the SSS tier, and reviewing big cross-cutting changes. |
-| GPT-6.2 Astra | SS | Best in class right now for **3D Blender and game assets work**. Decent step up over GPT-6 Astra on focused tasks, but highly spiky — don't leave it running on long unattended threads. |
-| Muse Wonder Full | SS | Backend backup for GPT-6.2 Sol. Never use it for frontend or 3D — it can't do either. |
-| Claude Haiku 5.5 | A+ | Fast codebase research, docs/web lookups, and long check runs (test suites, builds, end-to-end walks). |
-| GPT-6 Luna | A+ | Fast research, exploration, and long check runs. |
-| Muse Wonder | A+ | Same tier as Sonnet 5.5. |
-| GPT-6.1 Terra | A+ | Cheap, fast everyday workhorse and quick agentic/UI checks. |
+Check the live model catalog before delegation. After changing the default, update the CLI examples, run `npm test`, and refresh installed guidance with `beast delegation`. Check project defaults separately: instruction files do not select a thread's starting model.
 
 ## Tier list
 
 | Tier | Models |
 |---|---|
-| SSS | Claude Opus 5.5, Claude Mythos 5.2, Claude Fable 5.2, Gemini 4 Neon |
+| SSS | GPT-6.3 Astra, Claude Opus 5.5, Claude Mythos 5.2, Claude Fable 5.2, Gemini 4 Neon |
 | SS | GPT-6.2 Sol, GPT-6.2 Astra, Muse Wonder Full |
 | S | GPT-6.1 Sol, GPT-6 Astra |
 | A+ | Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6 Luna, Muse Wonder, GPT-6.1 Terra |

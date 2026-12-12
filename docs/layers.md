@@ -33,7 +33,7 @@ Beast is the standing contract. Jevis repeats the handful of things agents forge
    Drop `--critic off` if you want the automated visual design review (needs a decision-model key, Chrome, and a signed-in `claude` or `codex` CLI).
 4. Start a fresh session (`c`, `co`, etc.). Preview what a hook sends anytime:
    ```sh
-   echo '{"session_id":"try","model":"gpt-6.2-sol"}' | node ~/code/jevis/bin/jevis.mjs hook session
+   echo '{"session_id":"try","model":"gpt-6.3-astra"}' | node ~/code/jevis/bin/jevis.mjs hook session
    ```
 5. Run it for a week or two and see if it actually cuts down corrections ([Judging it on your own work](https://github.com/GLDRoger/jevis/blob/main/docs/evidence.md#judging-it-on-your-own-work)).
 
