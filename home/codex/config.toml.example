@@ -11,7 +11,7 @@
 # actually offers (`codex -m <model>` to try one first).
 # model = "gpt-6.3-astra"
 
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 model_reasoning_summary = "detailed"
 
 # The system prompt. OPTIONAL: the `co` shell helper passes this as `-c` overrides, so

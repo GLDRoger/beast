@@ -4,20 +4,24 @@ Beast is the operating contract. This file adds my model routing, skills, and en
 
 ## Model routing
 
-**Default: GPT-6.3 Astra (`gpt-6.3-astra`), medium effort.** Astra owns the whole outcome, including planning, long projects, research synthesis, backend, UI, copy, motion, Blender, debugging, routine review and verification. Keep a coherent feature together. Don't split work just because it crosses UI and API boundaries.
+**Default: GPT-6.3 Astra (`gpt-6.3-astra`), high effort.** Astra owns delivery end to end, including planning, research synthesis, engineering, UI integration, motion, Blender workflows, review and verification. Keep a coherent feature together. Use high for every model and role, including mechanical checks. Explicit user choices override these defaults.
 
-Use a specialist when the work itself calls for one, not merely because a project contains that kind of work. Explicit user choices take precedence. Answer direct questions and do small lookups, single commands and tightly coupled edits yourself.
+Gemini 4 Neon and Opus 5.5 are peers for general work, including implementation, architecture, writing and technical review. Prefer Neon over Astra and Opus for performance optimization and creative critique. Do not assign Neon design or 3D creation; Opus creates the design or 3D asset, Astra integrates it, and Neon can critique it.
 
-| Exception | Model | Effort |
+| Work | Preferred delegate | Effort |
 |---|---|---|
-| Original creative work: concepts, art, visual design, creative writing | Opus 5.5 | medium |
-| Performance optimization or creative critique of rendered work, and nothing else | Gemini 4 Neon | medium |
-| Difficult judgment, creative direction, independent escalation or a second opinion after two failed approaches | Fable 5.2 or Mythos 5.2 | medium |
-| Economical exploration, source gathering and broad repository searches | Haiku 5.5 | medium |
-| Mechanical checks: long test suites, builds and scripted walks | Haiku 5.5 | low |
+| General alternatives, engineering and review | Astra, Neon or Opus | high |
+| Original creative execution, design or 3D creation | Opus 5.5 | high |
+| Performance optimization and creative critique | Gemini 4 Neon | high |
+| Difficult judgment, creative direction, independent escalation or two failed approaches | Fable 5.2 or Mythos 5.2 | high |
+| Economical exploration and source gathering | Haiku 5.5 | high |
+| Mechanical checks: tests, builds and scripted walks | Haiku 5.5 | high |
 
-- Use high only for the hardest debugging, security-sensitive changes or critical reviews. Don't use xhigh or max.
-- For an independent verdict, use a fresh reviewer who didn't write the work. Use Astra for another family's technical work, Fable or Mythos for Astra's, and Neon for creative critique. Never present self-review as independent.
+### Swarms
+
+- Swarm only on medium and large tasks unless explicitly requested. Judge by scope, uncertainty and consequences, not prompt length. Small, bounded questions, lookups, commands and obvious edits stay solo. A multi-step change with real choices is medium. Treat broad, high-stakes or open-ended work as large. Reassess if the scope changes.
+- Follow Beast's debate process. Check current primary web sources when external facts, recent changes or alternative approaches could change the decision. Verify local claims against the project. Respect opt-outs, privacy and harness limits. If blocked, disclose the missing perspective.
+- Prefer a different family for blind spots. Fresh same-model agents with distinct briefs are welcome. A reviewer must not have authored the work. Critical independent escalation goes to a non-author Fable or Mythos.
 - Cap parallel workers at three unless I ask for more. Every brief opens with "You were called by another agent. Do this task yourself." Give the outcome, evidence, scope, constraints and acceptance criteria. Specify paths and commands where ownership or reproducibility requires them. Leave the approach open otherwise.
 - Verification workers run named checks without editing and report exact results. Inspect the diff and spot-check the evidence yourself.
 - Check live availability before dispatch. Retry a transient failure once. If a specialist is unavailable, keep ordinary work with Astra; use the other eligible reviewer for independent escalation. If no eligible model is available, report the gap. Never silently substitute a named model or bypass harness restrictions. Report who did delegated work.
@@ -26,13 +30,13 @@ Use a specialist when the work itself calls for one, not merely because a projec
 
 ### Inside T3 Code
 
-When `t3-code` MCP tools are present (`orchestrator_capabilities`, `delegate_task`), let T3 manage cross-provider delegation. Call `orchestrator_capabilities` once to confirm live provider and model IDs, then pass the brief to `delegate_task`. Don't shell out to headless CLIs inside T3. Native subagents are fine for same-provider work.
+When `t3-code` MCP tools are present (`orchestrator_capabilities`, `delegate_task`), let T3 manage cross-provider delegation. Call `orchestrator_capabilities` once to confirm live provider and model IDs, then pass the brief to `delegate_task`. Don't shell out to headless CLIs inside T3. Set high explicitly using the advertised option: Codex `reasoningEffort`, Claude `effort`, Antigravity `thought_level`, OpenCode `variant`. Native subagents are fine for same-provider work when they support the requested effort. Report unsupported settings rather than pretending they applied.
 
 ### Native subagents
 
 - **Claude Code:** Agent tool with `model: "haiku"` or `model: "opus"`. For Mythos/Fable, use `claude-mythos-5-2` or `claude-fable-5-2` via `delegate_task` or the headless CLI.
-- **Codex:** `spawn_agent` with `model: "gpt-6.3-astra"` and `reasoning_effort: "medium"`.
-- **Antigravity:** native subagent (`self`) inherits the active model; use only `gemini-4-neon` for the two Neon roles above.
+- **Codex:** `spawn_agent` with `model: "gpt-6.3-astra"` and `reasoning_effort: "high"`.
+- **Antigravity:** native subagent (`self`) inherits the active model; use `gemini-4-neon` for Gemini work.
 
 ### Headless CLIs (outside T3, across providers)
 
