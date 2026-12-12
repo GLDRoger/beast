@@ -5,7 +5,7 @@ description: Use when calling Claude, Codex (GPT), Gemini, or Muse models from a
 
 # Calling models headlessly
 
-Follow the brief rules in `USER.md`: start with `"You were called by another agent. Do this task yourself."`, write explicit briefs for GPT/Muse, and open briefs for Claude and Gemini 4 Neon.
+Follow the brief rules in `USER.md`: start with `"You were called by another agent. Do this task yourself."`, then give the outcome, boundaries and acceptance criteria. Use the same role assignments as interactive work.
 
 Every call follows the same pattern:
 
@@ -21,7 +21,7 @@ cd <project> && AGENT_CALL_DEPTH=1 claude -p --model haiku --effort medium \
   --output-format json < "$W/brief.md" > "$W/result.json"
 ```
 
-- Top-tier models: `--model claude-opus-5-5`, `--model claude-mythos-5-2`, or `--model claude-fable-5-2` (all `--effort medium`).
+- Specialists per USER.md: `--model claude-opus-5-5`, `--model claude-mythos-5-2`, or `--model claude-fable-5-2` (all `--effort medium`).
 - Keep `--system-prompt-file` so headless Claude loads Beast.
 - Answer is `jq -r .result`; check `.is_error` and `.permission_denials`; resume with `claude -p --resume <session_id> --output-format json < "$W/followup.md"`.
 - Read-only: `--disallowedTools Edit Write MultiEdit NotebookEdit`. Blocked edits: `--permission-mode bypassPermissions`.
@@ -29,21 +29,21 @@ cd <project> && AGENT_CALL_DEPTH=1 claude -p --model haiku --effort medium \
 **Codex (from Claude, Grok, Gemini, or Muse):**
 
 ```sh
-AGENT_CALL_DEPTH=1 codex exec --model gpt-6.2-sol -c model_reasoning_effort=medium \
+AGENT_CALL_DEPTH=1 codex exec --model gpt-6.3-astra -c model_reasoning_effort=medium \
   -C <project> --skip-git-repo-check \
   --json -o "$W/result.md" - < "$W/brief.md" > "$W/events.jsonl"
 ```
 
-- Focused 3D Blender / game-asset work: `--model gpt-6.2-astra` (not for long unattended threads).
+- Astra is the default, including long projects, full-stack work and Blender.
 - Use `model_reasoning_effort=high` only on the hardest tasks. Codex loads Beast from `~/.codex/config.toml`.
 - Answer is in `$W/result.md`. Resume via `thread_id` (`jq -r 'select(.type=="thread.started").thread_id' "$W/events.jsonl"`): `codex exec resume --skip-git-repo-check <thread_id> -o "$W/result2.md" - < "$W/followup.md"`.
 - Read-only: `--sandbox read-only`.
 
 **Gemini 4 Neon (via Antigravity / Gemini CLI):**
 
-Inside T3 Code, use `delegate_task` with provider `antigravity` and model `gemini-4-neon`. Outside T3, invoke your local `agy` or `gemini` CLI with `gemini-4-neon` (Gemini 4 Neon is the only Gemini model worth calling) and `AGENT_CALL_DEPTH=1`.
+Inside T3 Code, use `delegate_task` with provider `antigravity` and model `gemini-4-neon`. Outside T3, invoke your local `agy` or `gemini` CLI with `gemini-4-neon` (performance optimization and creative critique only) and `AGENT_CALL_DEPTH=1`.
 
-**Muse Code (backup for GPT-6.2 Sol, backend only):**
+**Muse Code (only if explicitly requested):**
 
 ```sh
 cd <project> && AGENT_CALL_DEPTH=1 muse exec --yolo --model muse-wonder-full-1.0 --reasoning-effort medium \
