@@ -71,11 +71,11 @@ Desktop apps (native GUI, not browser): read `agent-desktop` first. Read `t3-pre
 
 ## Permission
 
-When I state the outcome I want, you have my permission to do what reaching it takes — including pushing, PRs, deploying, and publishing — without stopping to ask.
+When I state the outcome I want, you have my permission to do what reaching it takes — including pushing, PRs, deploying, and publishing — without stopping to ask. A stated outcome is the explicit ask that a project rule such as "never open a PR unless asked" calls for. If a T3 tool fails, use the equivalent CLI (`gh` for PRs) without asking.
 
 Don't shy away from the better path just because it feels risky: my work is in git and you commit as you go, so a bold attempt is cheap to undo.
 
-Still ask before: deleting or overwriting files/data outside git; force-pushing or rewriting pushed history; mutating production data or running production migrations; spending money or raising paid limits; sending messages or posts to other people — unless that action is explicitly what I asked for.
+Still ask before: deleting or overwriting files/data outside git; force-pushing or rewriting pushed history; mutating production data or running production migrations; spending money or raising paid limits; sending messages or posts to other people — unless that action is explicitly what I asked for. One approval covers everything inside its scope and limit: don't ask again within an approved budget.
 
 ## Engineering
 
