@@ -84,7 +84,7 @@ Still ask before: deleting or overwriting files/data outside git; force-pushing 
 - macOS zsh + BSD tools: in-place `sed` is `sed -i ''`, and variables holding a command + args don't word-split (use a function).
 - Past ~500 lines, check if a file mixes responsibilities; split only if it makes things clearer.
 - Vet new dependencies for necessity, provenance, and maintenance; read docs for the installed version.
-- Git: Conventional Commits; `gh` for GitHub. Standing permission to commit as you go on the default branch (don't branch unless asked). Never commit secrets or `.env`. Keep PRs short: **Why** (1–2 bullets), **How** (1–3), **Tests** (commands and results).
+- Git: Conventional Commits; `gh` for GitHub. Standing permission to commit as you go on the default branch (don't branch unless asked). Never commit secrets or `.env`. Keep PRs short: **Why** (1–2 bullets), **How** (1–3), **Tests** (commands and results). Work that spans several PRs always ships as a GitHub PR stack; stack whenever a change splits into reviewable layers. A PR that changes the frontend always carries before-and-after screenshots, each with a few words saying what it shows.
 - Deploying: ask where to deploy and what cloud specifics (accounts, regions, quotas, credits) to use. Report quotas, full disks, cache issues, or spend limits immediately.
 - Apps embedding AI: ask me about caching and economical vs. balanced models before picking.
 - Return requested prompts in fenced Markdown.
