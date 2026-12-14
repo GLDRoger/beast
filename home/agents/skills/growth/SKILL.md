@@ -1,28 +1,24 @@
 ---
 name: growth
-description: Use when the user is choosing or judging an idea, product direction, positioning, pricing, audience, or distribution, including hackathon and demo ideas and startup viability. Use code, frontend, or writing to build the deliverable that follows.
+description: Choosing or judging ideas, product direction, positioning, pricing, audience, or distribution (including hackathons, demos, and startup viability). Build deliverables with code, frontend, or writing.
 ---
 
 # Growth
 
-Own the requested product outcome, not a default startup checklist. Keep the audience, constraints, evidence standard, and requested deliverable in view across follow-ups.
+Own the requested product outcome rather than a generic startup checklist. Draft from known facts, surface key assumptions and disconfirming evidence, and verify current market, competitor, pricing, or eligibility claims before presenting them as fact.
 
-## Select the right lens
+## Select the lens
 
-- Ideation, shortlist selection, hackathons, or technical demos: read [idea-search.md](references/idea-search.md). Explore distinct useful concepts and screen them against the actual criteria.
-- Business viability or customer validation: `~/.agents/skill-modules/startup-pressure-test/SKILL.md`.
-- Competitor/product investigation: `~/.agents/skill-modules/teardown/SKILL.md` when its method fits.
-- Product scope or a decision: use current context to state the outcome, viable alternatives, tradeoffs, recommendation, and next authorized deliverable. No separate briefing/interview skill is required.
+- Ideation, shortlist selection, hackathons, or technical demos: [idea-search.md](references/idea-search.md)
+- Business viability / customer validation: `~/.agents/skill-modules/startup-pressure-test/SKILL.md`
+- Competitor / product teardown: `~/.agents/skill-modules/teardown/SKILL.md`
+- Product scope or decision: state outcome, viable alternatives, tradeoffs, recommendation, and next authorized deliverable.
 
-Draft from known facts. Identify important assumptions and disconfirming evidence. Ask only for a missing fact that would materially change the work. Research current market, competitor, pricing, or eligibility claims before presenting them as verified.
+## Package and distribute (load only when requested)
 
-## Package and distribute when requested
+- Pricing / monetization: `~/.agents/skill-modules/pricing-page/SKILL.md`, `~/.agents/skill-modules/ship-credits/SKILL.md`
+- Search & AI discoverability (SEO / AEO): `~/.agents/skill-modules/search-visibility/SKILL.md`
+- Outreach & email: `~/.agents/skill-modules/outreach/SKILL.md`, `~/.agents/skill-modules/segment-users/SKILL.md`, `~/.agents/skill-modules/ship-email/SKILL.md`
+- Product copy & docs: `~/.agents/skill-modules/app-copy/SKILL.md`, `~/.agents/skill-modules/unslop/SKILL.md`, `~/.agents/skill-modules/readme/SKILL.md`, `~/.agents/skill-modules/changelog/SKILL.md`
 
-Load only relevant specialists from `~/.agents/skill-modules/`:
-
-- Pricing or monetization: `pricing-page/SKILL.md`, `ship-credits/SKILL.md`
-- Discoverability: `seo-ready/SKILL.md`, `aeo-ready/SKILL.md`
-- Outreach: `cold-email/SKILL.md`, `cold-outreach-sequence/SKILL.md`, `segment-users/SKILL.md`, `ship-email/SKILL.md`
-- Product words: `app-copy/SKILL.md`, `unslop/SKILL.md`, `readme/SKILL.md`, `changelog/SKILL.md`
-
-Use the writing, frontend, code, or media workflow for the actual authorized deliverable. Carry assumptions and acceptance criteria through the handoff and integrate the result. Strategy advice alone does not finish a requested implementation; a strategy question alone does not authorize building or sending outreach.
+Hand off authorized builds to `writing`, `frontend`, `code`, or `media` with assumptions and acceptance criteria intact. Keep strategy advice distinct from unauthorized building or sending outreach.

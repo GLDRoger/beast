@@ -1,11 +1,3 @@
----
-name: cold-email
-description: Use when writing one cold email to someone who does not know the sender, such as an investor, hire, partner, or mentor, or when checking a sending domain's SPF, DKIM, and DMARC setup. For a multi-step campaign with follow-ups, use cold-outreach-sequence.
-category: marketing
-tags: [email, outreach, sales, networking, founders]
-author: tushaarmehtaa
----
-
 Write cold emails that get responses. Ultra-short, signal-based, specific. Under 80 words — everything else is noise.
 
 ## Phase 0: Sender Setup (Do Once)

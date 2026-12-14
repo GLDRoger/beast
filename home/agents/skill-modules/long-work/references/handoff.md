@@ -1,8 +1,4 @@
----
-name: handoff
-description: Use when the user asks for a handoff or a pause, at a natural stopping point in long work, or when picking up another session's unfinished work, to stop cleanly with a compact document another agent or person can continue from, or to resume from one without redoing it. For planning multi-stage work up front, use long-work.
-argument-hint: "What will the next session be used for?"
----
+# Handoff (Pause & Resume)
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it to a path produced by `mktemp -t handoff-XXXXXX.md` (read the file before you write to it).
 

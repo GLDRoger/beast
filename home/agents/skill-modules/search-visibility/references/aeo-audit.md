@@ -1,11 +1,3 @@
----
-name: aeo-ready
-description: Use when the user wants the product found and cited by AI answer engines (ChatGPT, Perplexity, Claude) and asks about llms.txt, AI crawler rules in robots.txt, or structured data for AI search. For a full search pass that also covers Google titles, meta tags, and sitemaps, use seo-ready.
-category: seo
-tags: [aeo, schema, llms-txt, structured-data, ai-search]
-author: tushaarmehtaa
----
-
 Google crawls pages and ranks them. AI engines synthesize answers from sources they've already ingested. Getting cited is a different problem: structure, authority, access, and content that directly answers questions.
 
 This skill audits and fixes all four.

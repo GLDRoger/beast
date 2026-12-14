@@ -1,43 +1,37 @@
 ---
 name: code
-description: Use when the task changes how software behaves, such as application logic, APIs, bug fixes, types, tests, scripts, configuration, or refactors. If the change is mainly what a user sees, use frontend; if the deliverable is words, use writing.
+description: Software behavior changes: app logic, APIs, bug fixes, types, tests, scripts, config, or refactors. Use frontend for user-visible UI; writing for standalone prose.
 ---
 
 # Code
 
-Trace the affected behavior and its failure path before editing. Choose a check that could disprove the proposed fix. Preserve unrelated work and use the repository's current types, helpers, scripts, and conventions.
+Trace the affected behavior and failure path before editing, and choose a check that can disprove the fix.
 
 ## Implementation
 
-- Resolve the root cause in the canonical path. Keep validation, policy, translation, and observability at the boundaries that own them; avoid duplicate implementations and pass-through layers.
-- Use narrow types and existing contracts. Validate untrusted input; preserve authentication, authorization, tenant boundaries, and atomicity where applicable.
-- Handle relevant retries, partial failure, stale input, cancellation, and cache invalidation. Read callers and reverse paths when a contract changes.
-- A follow-up correction updates the acceptance criteria. Repair the authorized implementation rather than returning only an explanation or a new plan.
+- Solve root causes in the canonical path; keep validation, policy, translation, and observability at their owning boundaries.
+- Use narrow types and existing contracts. Validate untrusted input; preserve auth, tenant boundaries, and atomicity.
+- Handle retries, partial failure, stale input, cancellation, and cache invalidation. Update callers and reverse paths when contracts change.
 
 ## Verification
 
-Read [verification.md](references/verification.md) when choosing checks for a behavior, dependency, configuration, data, or security change. Use the actual repository package manager and scripts; inspect what a command does before running it. There is no universal command sequence or external verification-router dependency.
+Read [verification.md](references/verification.md) when choosing checks for behavior, dependency, config, data, or security changes. Use the repository's package manager and scripts after inspecting what each command does.
 
-Read the tests supporting the claim. Run the focused success/failure check, then the relevant broader gate. A build cannot prove rendered UI, mocks cannot prove database authorization, and whitespace checks cannot prove configuration or dependency correctness.
+Run the focused success/failure check, then the relevant broader gate. Prove the actual behavior—builds prove compilation, mocks prove only mocked contracts. When a change alters observable behavior, hand back something concrete to inspect (statechart, capture, or before/after numbers). When the repo has an app driver and feature map (`verify-*`), drive every listed entry point.
 
-Report checks actually performed, skipped boundaries, and material residual risk. Do not repair unrelated existing failures merely to make a broad command green.
-
-When a change alters behaviour someone will judge, hand them something to look at rather than a description of code: a statechart of the changed flow before and after, a capture of the new state, or a before/after table of the numbers. When the project has an app driver and feature map (often a project-local `verify-*` skill), prove the change through them, on every entry point the map lists for that feature.
-
-When the same mistake has been corrected twice, fix the class, not just the instance: make it impossible in the design, then in the types, then with a lint or CI check whose error names the fix, then with a test. A sentence in an instruction file comes last, because nothing fails when an agent skips it. Show the new check failing on the past mistake.
+When the same mistake recurs twice, fix the class: make it impossible by design, then types, then a lint/CI check naming the fix, then a regression test (show it failing on the old bug); instruction text is last resort.
 
 ## Optional specialists
 
-Load only when the task needs the procedure:
+Load only when needed:
 
-- Domain contracts, or a flow where a bug costs most that needs a state model, property tests, or a model checker: `~/.agents/skill-modules/domain-modeling/SKILL.md`
-- A flow shown as a chart for someone who judges behaviour rather than code: `~/.agents/skill-modules/statecharts/SKILL.md`
-- Requested architecture review/planning: `~/.agents/skill-modules/improve/SKILL.md` (its architecture review mode covers module and interface design)
-- Streaming or abuse controls: `~/.agents/skill-modules/ai-streaming/SKILL.md` or `~/.agents/skill-modules/rate-limit/SKILL.md`
+- Domain contracts / state models / property tests: `~/.agents/skill-modules/domain-modeling/SKILL.md`
+- Visual flow diagram to judge before coding: `~/.agents/skill-modules/statecharts/SKILL.md`
+- Architecture review or audit plan: `~/.agents/skill-modules/improve/SKILL.md`
+- Streaming or abuse controls: `~/.agents/skill-modules/ai-streaming/SKILL.md`, `~/.agents/skill-modules/rate-limit/SKILL.md`
 - Generated Next.js runtime/type noise: `~/.agents/skill-modules/next-runtime-triage/SKILL.md`
-- Explicit independent review or exhaustive release QA: `~/.agents/skill-modules/review-swarm/SKILL.md` or `~/.agents/skill-modules/ruthless-release-qa/SKILL.md`
-- Requested strict maintainability review of a branch (structure, file size, scattered conditionals): `~/.agents/skill-modules/thermo-nuclear-code-quality-review/SKILL.md`
-- The user asks to be questioned on a plan before building and is present to answer: `~/.agents/skill-modules/grilling/SKILL.md`
-- Long-task continuity: `~/.agents/skill-modules/handoff/SKILL.md`
+- Independent multi-angle review or exhaustive release QA: `~/.agents/skill-modules/review-swarm/SKILL.md`, `~/.agents/skill-modules/ruthless-release-qa/SKILL.md`
+- Strict branch maintainability review: `~/.agents/skill-modules/thermo-nuclear-code-quality-review/SKILL.md`
+- Long multi-stage work, pause/resume, or handoff: `~/.agents/skill-modules/long-work/SKILL.md`
 
-Use the frontend, security, or performance workflow when that domain owns the task. A specialist's findings feed the authorized implementation; its optional interview or report format is not a new approval gate.
+Use `frontend`, `security`, or `performance` when that domain owns the task.

@@ -1,53 +1,40 @@
 ---
 name: long-work
-description: Use when a task will take many hours, many files, or several sessions, and needs sub-goals with their own checks and a plan file that survives compaction.
+description: Multi-hour or multi-session work needing verifiable sub-goals, an out-of-checkout progress file that survives compaction, metric-improvement loops, worker orchestration, or clean pause/resume handoffs.
 ---
 
 # Long work
 
-## Plan before the first edit
+## Plan before editing
 
-1. Write the outcome in one or two sentences, as the user would judge it. Name the check that proves it.
-2. Break it into sub-goals. Each one:
-   - leaves the system working and committable on its own;
-   - has its own check (a test, a command, a rendered state, a measured number);
-   - is small enough to finish in one stretch of context.
-3. Order them so the riskiest or most uncertain sub-goal comes first. Learning early that the approach fails is cheap; learning it at stage nine is not.
-4. Mark which sub-goals are independent. Those can go to parallel workers with disjoint files.
+1. State the outcome in 1–2 sentences as the user will judge it and name the disproving check.
+2. Split into sub-goals that each leave the system working/committable, have their own verification check, and fit comfortably in one stretch of context.
+3. Order riskiest or most uncertain sub-goals first; mark independent sub-goals for parallel disjoint workers.
 
-## Keep the plan where it survives
+## Keep the progress file outside the checkout
 
-Keep the plan in a file in the repo's scratch area or a temp path, not only in context: `PLAN.md` (or the project's own convention). It holds the outcome, the sub-goals with status (todo, doing, done, dropped), the decisions made and why, and open questions. Update it as each sub-goal lands. After a compaction or a new session, read it before anything else.
+Maintain a Markdown progress/plan file **outside the git checkout** (e.g., workspace scratch folder or temp path—never polluting repo status). Record: the full task, sub-goals with status (`todo`, `doing`, `done`, `dropped`), decisions and rationale, verified evidence, and open questions. Update it as each milestone lands; reread it first after any compaction or restart.
 
-Make a question a sub-goal once you can state it precisely, even if it is blocked; until then, keep it as a loose note under open questions rather than slicing it into guessed sub-goals. When parallel sessions share the plan, each marks its sub-goal `doing` and saves before starting work, so the others skip it.
+Promote loose questions to sub-goals only once precisely stated. When parallel sessions share a plan, mark a sub-goal `doing` and save before starting.
 
-## Working through it
+## Execute
 
-- Finish, check and commit one sub-goal before starting the next. A commit per sub-goal is the restore point.
-- When a sub-goal reveals the plan is wrong, change the plan file first, then the code. Don't let the plan and the work drift apart.
-- Keep the change size in proportion to what each sub-goal gains. Drop a sub-goal whose cost has grown past its payoff, and note why.
-- For many similar edits, do the first one by hand, then write the script or codemod that does the rest, and check it reproduces your hand-made edit, so a reviewer can rerun one script instead of rereading every edit.
-- Report progress at sub-goal boundaries: what landed, its evidence, what's next. Not every edit.
-- The goal is reached when the outcome's own check passes, not when the list is ticked.
+- Finish, verify, and commit one sub-goal before starting the next (each commit is a restore point).
+- Update the progress file before code whenever reality changes the plan; drop sub-goals whose cost outgrows payoff and note why.
+- For repetitive edits, hand-craft the first, codemod the rest, and verify the script reproduces the hand edit.
+- Report progress at sub-goal boundaries (what landed, evidence, what's next). Done means the outcome's own check passes—not just ticked items.
 
 ## When the goal is a number
 
-For sustained work on one measurable thing (load time, bundle size, an eval score, test runtime):
-
-1. Fix the metric, which direction is better, and a stop condition that pairs a target with a minimum number of attempts, so one lucky early win does not end the run.
-2. Build the measurement once, show that it separates a bad case from a good one, then freeze it. It reports the median of several runs, an error count, and a count of the work done. Record the baseline and a green run of the tests that must keep passing.
-3. One change per attempt. Each names the mechanism it targets ("move X off the startup path because it blocks first paint"), not "try memoising something".
-4. Measure, run the tests, and keep the change only when the number moves past the noise and the tests stay green. Otherwise revert it completely. One commit per kept change.
-5. Log every attempt, kept or reverted, with before, after, and why, in the plan file.
-6. At the first plateau, change category, combine near misses, or try something bolder before stopping. Never loosen the stop condition to meet it. Correctness and simplicity outrank the number.
-
-Report the baseline, the final number with the change in percent, attempts kept and reverted, one line per kept change, and the best idea not yet tried.
+1. Fix the metric, better direction, and stop condition (target + minimum attempts).
+2. Build and freeze a measurement harness reporting median across runs, error count, and work done; record baseline + green regression tests.
+3. Make one hypothesis-named change per attempt; keep and commit only when the metric moves past noise with green tests, else revert cleanly. Log every attempt (kept or reverted) in the progress file.
+4. On plateau, change category, combine near misses, or try a bolder move before stopping; never loosen the stop bar.
 
 ## Directing workers
 
-When sub-goals go to other agents:
+Run one unit end to end (brief, build, review, merge) before fanning out. Give each worker exact proof criteria and file boundaries; judge diffs and artifacts rather than summaries (re-verify on new pushes). Retry by cause (smaller scope on context exhaustion, same brief on drop, fallback model on outage; drop and replan after two failed retries).
 
-- Take one unit through brief, work, review, and merge before fanning out, so a flaw in the brief costs one worker, not ten.
-- Each brief names the evidence that proves the unit done (a command and its expected output, a capture, a chart) and the files the worker may and may not touch. If you cannot name the evidence, the unit is not scoped yet.
-- Judge the diff and the artifact, not the worker's summary. A verdict covers one commit; a new push needs a new look.
-- Retry by cause: a smaller scope after running out of context, the same brief after a dropped connection, and the fallback your model routing names after an outage or repeated errors. After two failed retries, drop the unit and replan around it.
+## Pause or resume handoff
+
+When pausing at a boundary or resuming another session's work, read [references/handoff.md](references/handoff.md).

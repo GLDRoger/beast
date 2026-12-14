@@ -7,7 +7,7 @@ beast's own code (`bin/`, `lib/`, `scripts/`) is MIT — see LICENSE.
 The skills below are **other people's work, vendored into this repository**, and
 each retains its own upstream license.
 
-Original to this project: `code`, `writing`, `motion`, `performance`, `security`, `growth`, `media`, `codex-session-miner`, `headless-models`, `mac-codex-tooling-repair`, `next-runtime-triage`, `review-swarm`, `ruthless-release-qa`, `scroll-scenes`, `3d-scenes`, `drawing-canvas-films`, `ai-features`, `data-work`, `dependency-upgrades`, `explaining`, `long-work`, `mobile`, `agent-desktop`, `t3-preview`, `statecharts`, `project-account`.
+Original to this project: `code`, `writing`, `motion`, `performance`, `security`, `growth`, `media`, `headless-models`, `next-runtime-triage`, `review-swarm`, `ruthless-release-qa`, `scroll-scenes`, `3d-scenes`, `drawing-canvas-films`, `ai-features`, `data-work`, `dependency-upgrades`, `explaining`, `long-work`, `mobile`, `agent-desktop`, `t3-preview`, `statecharts`, `project-account`.
 
 **Attribution is recorded here, not inside the skill files.** These skills are being
 rewritten and will diverge from what their original authors published, so stamping a
@@ -63,12 +63,6 @@ License: MIT — © Diffusion Studio Inc.
 
 - text-to-lottie
 
-### emilkowalski/skill
-
-<https://github.com/emilkowalski/skill.git>
-
-- review-animations
-
 ### emilkowalski/skills
 
 <https://github.com/emilkowalski/skills>
@@ -107,8 +101,6 @@ License: MIT — © lixiaolin94, with Huazi (github.com/HeyHuazi) credited for t
 License: MIT — © Matt Pocock
 
 - domain-modeling
-- grilling
-- handoff
 
 ### shadcn/improve
 
@@ -120,18 +112,17 @@ License: MIT — © Matt Pocock
 
 <https://github.com/tushaarmehtaa/tushar-skills.git>
 
-- aeo-ready
+License: MIT — © Tushar Mehta
+
 - ai-streaming
 - app-copy
 - changelog
-- cold-email
-- cold-outreach-sequence
-- debug-perf
+- outreach (substantially rewritten)
 - pricing-page
 - rate-limit
 - readme
+- search-visibility (substantially rewritten)
 - segment-users
-- seo-ready
 - ship-credits
 - ship-email
 - teardown
@@ -153,3 +144,14 @@ Skills that referenced them still work; supply the assets locally.
 
 - `gsap.min.js` (GreenSock Standard License) — install from npm or a CDN.
 - Cyberpunk 2077 fankit font and logos (CD Projekt Red IP, non-commercial only).
+
+## Stale lockfile entries
+
+Recorded as installed, but not present in this payload:
+
+- review-animations (emilkowalski/skill)
+- aeo-ready (tushaarmehtaa/tushar-skills)
+- debug-perf (tushaarmehtaa/tushar-skills)
+- cold-outreach-sequence (tushaarmehtaa/tushar-skills)
+- cold-email (tushaarmehtaa/tushar-skills)
+- seo-ready (tushaarmehtaa/tushar-skills)

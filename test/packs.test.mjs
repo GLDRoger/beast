@@ -20,7 +20,7 @@ const claims = () => {
 }
 
 test('the payload is actually there — an empty listing would pass every check below', () => {
-  assert.ok(onDisk.size > 50, `only ${onDisk.size} skills on disk`)
+  assert.ok(onDisk.size > 40, `only ${onDisk.size} skills on disk`)
   assert.equal(onDisk.has('README.md'), false)
 })
 

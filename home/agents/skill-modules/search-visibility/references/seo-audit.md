@@ -1,11 +1,3 @@
----
-name: seo-ready
-description: Use when a web project needs a full search audit with fixes, covering titles, meta and Open Graph tags, structured data, sitemap, robots.txt, and llms.txt, in Next.js, Astro, Nuxt, SvelteKit, or static sites. If only AI answer-engine visibility is asked for, use aeo-ready.
-category: seo
-tags: [seo, aeo, meta-tags, structured-data, sitemap, robots-txt, llms-txt, open-graph, schema, ai-search]
-author: tushaarmehtaa
----
-
 Full SEO and AEO audit that reads the codebase, scores every signal, and applies the fixes. Not just a report — it changes the files.
 
 ## Phase 1: Detect the Stack

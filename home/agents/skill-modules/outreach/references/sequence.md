@@ -1,11 +1,3 @@
----
-name: cold-outreach-sequence
-description: Use when planning an outreach campaign of several touches over days or weeks, by email and optionally LinkedIn, with a send schedule and a different angle per touch. For a single cold email, use cold-email.
-category: workflow
-tags: [cold-email, outreach, sequence, sales, follow-up, linkedin, multichannel]
-author: tushaarmehtaa
----
-
 Generate complete multi-touch outreach sequences. Not one email — a campaign where each touch has a different angle, a specific send day, and a clear job. Use `/cold-email` for single emails. Use this when one email isn't enough.
 
 2026 baseline: average cold email reply rate is 3.43%. Signal-based multichannel sequences (email + LinkedIn) hit 15–25%. The gap is personalization and channels.
