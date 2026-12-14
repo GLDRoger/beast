@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, readlinkSync, existsSync, statSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, readlinkSync, existsSync, statSync, lstatSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -103,5 +103,42 @@ test('Gemini config edits refuse occupied temp paths without deleting their cont
     assert.equal(r.status, 1)
     assert.equal(read(settings), '{}')
     assert.equal(read(settings + '.beast-tmp'), 'user-owned temporary file')
+  } finally { rmSync(home, { recursive: true, force: true }) }
+})
+
+test('Gemini install materializes T3 Antigravity skills as real files without modifying ~/.gemini/config/skills', () => {
+  const home = mkdtempSync(join(tmpdir(), 'beast-antigravity-skills-'))
+  try {
+    const geminiSkills = join(home, '.gemini/config/skills')
+    mkdirSync(geminiSkills, { recursive: true })
+    writeFileSync(join(geminiSkills, 'keep-me.txt'), 'untouched')
+    const t3Cfg = join(home, '.t3/userdata/providers/antigravity/test-provider/config')
+    mkdirSync(t3Cfg, { recursive: true })
+    // Simulate T3's legacy symlink from config/skills -> ~/.gemini/config/skills
+    symlinkSync(geminiSkills, join(t3Cfg, 'skills'), process.platform === 'win32' ? 'junction' : 'dir')
+
+    const r = run(home, ['install', '--harness=gemini', '--packs=core'])
+    assert.equal(r.status, 0, r.stdout + r.stderr)
+
+    // ~/.gemini/config/skills itself must remain untouched
+    assert.equal(read(join(geminiSkills, 'keep-me.txt')), 'untouched')
+    // T3 Antigravity config/skills and every workflow file inside must be real, non-symlink files
+    const t3Skills = join(t3Cfg, 'skills')
+    assert.equal(lstatSync(t3Skills).isSymbolicLink(), false)
+    assert.equal(lstatSync(t3Skills).isDirectory(), true)
+    const fe = join(t3Skills, 'frontend/SKILL.md')
+    assert.equal(lstatSync(fe).isSymbolicLink(), false)
+    assert.equal(lstatSync(fe).isFile(), true)
+    assert.equal(read(fe), read(join(REPO, 'home/agents/skills/frontend/SKILL.md')))
+    const codeRef = join(t3Skills, 'code/references/verification.md')
+    assert.equal(lstatSync(codeRef).isFile(), true)
+    assert.equal(read(codeRef), read(join(REPO, 'home/agents/skills/code/references/verification.md')))
+
+    // Doctor passes cleanly and catches stale edits
+    assert.equal(run(home, ['doctor']).status, 0)
+    writeFileSync(fe, 'stale content')
+    const stale = run(home, ['doctor'])
+    assert.equal(stale.status, 1)
+    assert.match(stale.stdout, /T3 Antigravity skill file missing or stale/)
   } finally { rmSync(home, { recursive: true, force: true }) }
 })
