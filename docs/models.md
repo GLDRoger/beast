@@ -1,8 +1,8 @@
 # Coding models
 
-[USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 12, 2026.
+[USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 21, 2026.
 
-GPT-6.3 Astra owns delivery at high effort. Small tasks stay solo. Medium tasks get an independent challenge; large tasks get competing approaches and a fresh final review. Use high for all workers, including Haiku. Neon and Opus are general peers except for design and 3D creation, which go to Opus. A settings page with an API stays with Astra. For a new visual identity, Fable or Mythos sets direction, Opus creates the design, and Neon critiques the rendered result. Prefer Neon for performance optimization. Haiku collects evidence or runs mechanical checks. Astra evaluates the evidence and finishes the work. For an independent technical verdict on Astra's work, use Fable or Mythos.
+Gemini 4 Neon owns end-to-end delivery at high effort — including copywriting and general writing, creative ideation (non-execution), performance optimization, and creative critique. Small tasks stay solo; medium tasks get an independent challenge; large tasks get competing approaches and a fresh final review. Use high effort for all workers, including Gemini Helium. GPT-6.3 Astra and Claude Opus 5.5 are general engineering and technical review peers; split original visual design to Opus 5.5 and 3D creation (Blender, Three.js/WebGL) to GPT-6.3 Astra. A standard settings page with an API stays with Neon. For a new visual identity, Neon ideates (or Fable 5.2 sets high-stakes creative direction), Opus 5.5 creates the visual design, Neon integrates and critiques the rendered result, and Astra owns any 3D assets or scenes. Gemini Helium collects evidence and runs mechanical checks; Neon evaluates the evidence and finishes the work. For difficult judgment, escalation, or an independent verdict, use Claude Fable 5.2 (Mythos 5.2 stays in the tier list below, not active routing).
 
 Check the live model catalog before delegation. After changing the default, update the CLI examples, run `npm test`, and refresh installed guidance with `beast delegation`. Check project defaults separately: instruction files do not select a thread's starting model.
 
@@ -21,7 +21,7 @@ Check the live model catalog before delegation. After changing the default, upda
 | E | Claude Haiku 4.5, Mistral Medium 3.5, Nemotron 3.5 Lightning |
 
 Notes:
-- **Gemini:** Gemini 4 Neon is the only Gemini model worth using. Skip Argon, Carbon, and the 3.x Flash models (the older ones reread files and drift off task).
+- **Gemini:** Use Gemini 4 Neon as default and Gemini Helium for economical exploration and mechanical checks. Skip Argon, Carbon, and the 3.x Flash models (the older ones reread files and drift off task).
 - **Grok:** Grok 4.7 replaces Grok 4.6 at A tier.
 - **Daybreak Blue:** GPT-5.6 Sol with lowered safeguards.
 - **European & Chinese models:** I haven't kept up with recent launches; from their release posts, the newer ones look roughly around Sonnet 5.5 / Terra level.

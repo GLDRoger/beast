@@ -4,30 +4,29 @@ Beast is the operating contract; this file adds model routing, skills, and engin
 
 ## Model routing
 
-**Default: GPT-6.3 Astra (`gpt-6.3-astra`), high effort across every model and role** (explicit user choices override). Astra owns end-to-end delivery (planning, research synthesis, engineering, UI integration, motion, Blender, review, verification); keep coherent features together. Gemini 4 Neon and Opus 5.5 are peers for general work (implementation, architecture, writing, technical review); keep Neon off design/3D creation (Opus creates, Astra integrates, Neon critiques).
+**Default: Gemini 4 Neon (`gemini-4-neon`), high effort across every model and role** (explicit user choices override). Keep coherent features together; keep Neon off original visual design execution (Opus creates) and 3D creation (Astra creates).
 
-| Work | Preferred delegate (high) |
+| Model (`high` effort) | Owns |
 |---|---|
-| General alternatives, engineering, and review | Astra, Neon, or Opus |
-| Original creative execution, design, or 3D creation | Opus 5.5 |
-| Performance optimization and creative critique | Gemini 4 Neon |
-| Difficult judgment, creative direction, escalation, or 2 failed approaches | Fable 5.2 or Mythos 5.2 |
-| Economical exploration and source gathering | Haiku 5.5 |
-| Mechanical checks: tests, builds, and scripted walks | Haiku 5.5 (high) |
+| **Gemini 4 Neon** (`gemini-4-neon`) — **Default** | End-to-end delivery (planning, research synthesis, engineering, UI integration, review, verification), copywriting & general writing, creative ideation (non-execution), performance optimization, creative critique |
+| **GPT-6.3 Astra** (`gpt-6.3-astra`) | 3D creation (Blender, Three.js/WebGL), general engineering & architecture peer, cross-family alternatives and technical review |
+| **Claude Opus 5.5** (`claude-opus-5-5`) | Original visual design & creative execution, general engineering & technical review peer |
+| **Claude Fable 5.2** (`claude-fable-5-2`) | Difficult judgment, high-stakes creative direction, escalation, independent verdicts, and recovery after 2 failed approaches |
+| **Gemini Helium** (`gemini-helium`) | Economical codebase exploration, source gathering, and mechanical checks (tests, builds, scripted walks) |
 
 ### Swarms
 
 - Swarm only on medium and large tasks unless asked, judged by scope, uncertainty, and consequences (not prompt length). Small lookups, commands, and obvious edits stay solo; multi-step choices are medium; broad, high-stakes, or open-ended work is large. Reassess if scope shifts.
 - Follow Beast's debate process. Check primary web sources when external facts could alter decisions; verify local claims against the repo; respect opt-outs, privacy, and harness limits (disclose gaps if blocked).
-- Prefer another family for blind spots (fresh same-model workers with distinct briefs are fine). Reviewers never review their own work; escalate critical decisions to a non-author Fable or Mythos.
+- Prefer another family for blind spots (fresh same-model workers with distinct briefs are fine). Reviewers never review their own work; escalate critical decisions to a non-author Fable 5.2.
 - Open every worker brief with `"You were called by another agent. Do this task yourself."` Give outcome, evidence, scope, constraints, and acceptance criteria; name paths/commands only when ownership or reproducibility requires them.
 - Verification workers run named checks read-only and report exact results; inspect diffs and spot-check evidence yourself.
-- Confirm live availability before dispatch and retry transient failures once. Fall back to Astra for ordinary work, or the other eligible reviewer for escalation; report gaps rather than silently substituting named models or bypassing limits. Report who did delegated work.
+- Confirm live availability before dispatch and retry transient failures once. Fall back to Neon for ordinary work, or another eligible non-author peer for escalation; report gaps rather than silently substituting named models or bypassing limits. Report who did delegated work.
 
 ## Calling each model
 
-- **T3 Code (`t3-code` MCP):** Call `orchestrator_capabilities` once per thread, then use `delegate_task` for cross-provider work (no headless CLI shelling). Pass high effort via the advertised option (`reasoningEffort` Codex, `effort` Claude, `thought_level` Antigravity, `variant` OpenCode); report unsupported settings honestly. Native subagents are fine for same-provider work supporting high effort.
-- **Native subagents:** Claude Code `Agent` (`haiku`/`opus`; use `delegate_task` or headless CLI for `claude-mythos-5-2` / `claude-fable-5-2`); Codex `spawn_agent` (`gpt-6.3-astra`, `reasoning_effort: "high"`); Antigravity `self` inherits active model (use `gemini-4-neon`).
+- **T3 Code (`t3-code` MCP):** Call `orchestrator_capabilities` once per thread, then use `delegate_task` for cross-provider work (no headless CLI shelling). Pass high effort via the advertised option (`thought_level` Antigravity, `reasoningEffort` Codex, `effort` Claude, `variant` OpenCode); report unsupported settings honestly. Native subagents are fine for same-provider work supporting high effort.
+- **Native subagents:** Antigravity `self` (inherits active model `gemini-4-neon`, or `Gemini Helium (High)` for exploration/checks); Codex `spawn_agent` (`gpt-6.3-astra`, `reasoning_effort: "high"`); Claude Code `Agent` (`opus`; use `delegate_task` or headless CLI for `claude-fable-5-2`).
 - **Outside T3:** Read `~/.agents/skill-modules/headless-models/SKILL.md`.
 
 ## When you are the worker
