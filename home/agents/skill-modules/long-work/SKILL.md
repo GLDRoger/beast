@@ -7,7 +7,7 @@ description: Multi-hour or multi-session work needing verifiable sub-goals, an o
 
 ## Plan before editing
 
-1. State the outcome in 1–2 sentences as the user will judge it and name the disproving check.
+1. State the outcome in 1–2 sentences in your own words (as the user will judge it) and name the disproving check—confirming intent alignment before starting a multi-hour or autonomous run.
 2. Split into sub-goals that each leave the system working/committable, have their own verification check, and fit comfortably in one stretch of context.
 3. Order riskiest or most uncertain sub-goals first; mark independent sub-goals for parallel disjoint workers.
 
@@ -30,6 +30,7 @@ Promote loose questions to sub-goals only once precisely stated. When parallel s
 2. Build and freeze a measurement harness reporting median across runs, error count, and work done; record baseline + green regression tests.
 3. Make one hypothesis-named change per attempt; keep and commit only when the metric moves past noise with green tests, else revert cleanly. Log every attempt (kept or reverted) in the progress file.
 4. On plateau, change category, combine near misses, or try a bolder move before stopping; never loosen the stop bar.
+5. **Explore → distill:** If a winning exploratory branch grows large or messy, keep it as proof of the ceiling and run a fresh distillation pass (ideally cross-family) to land the 80/20 win in a small, reviewable PR.
 
 ## Directing workers
 

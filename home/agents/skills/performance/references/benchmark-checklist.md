@@ -4,7 +4,7 @@ Use whenever producing a number someone will act on (before/after, regression cl
 
 ## Before running
 
-Write the claim sentence you expect to ship, inspect what the script actually times/counts/ignores, and check machine load (`uptime`, core count). If background noise cannot be stopped, alternate runs between sides and disclose it.
+Write the claim sentence you expect to ship, confirm the benchmark measures the exact user-reported complaint (cold vs. warm, real data vs. mock) rather than an easier proxy, inspect what the script actually times/counts/ignores, and check machine load (`uptime`, core count). If background noise cannot be stopped, alternate runs between sides and disclose it.
 
 ## Seven checks
 

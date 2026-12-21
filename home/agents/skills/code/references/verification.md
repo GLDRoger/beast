@@ -16,3 +16,5 @@ Start from the changed contract and a falsifying check. Judge risk by behavior, 
 Report unexercised boundaries, existing evidence, and what access/fact would close them—keep unavailable checks explicit rather than passing or substituting weaker ones.
 
 **Two-edit test check:** break the claimed behavior (must fail); refactor internals preserving observable behavior (must still pass). For risky small edits, prove the core safety invariant against real code—check wire formats, stored columns, feature flags, cross-language readers, and teardown timing. Run new checks when evidence or scope changes; skip identical reruns.
+
+**Bootstrap missing verification:** Before running large autonomous or repeated changes on a repo that lacks end-to-end proof, ask what is missing to self-verify against reality (isolated prod-like DB clone, CDP/CLI app driver, concise feature map, or categorical lint/type bans for recurring footguns) and build the smallest high-leverage harness first—don't automate on top of an unverified inner loop.
