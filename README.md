@@ -6,7 +6,7 @@ It installs three things:
 
 - **System prompt** ([`home/shared/BEAST.md`](home/shared/BEAST.md)): how I want agents to think and work — tool-agnostic, no personal preferences.
 - **Standing instructions** ([`home/shared/USER.md`](home/shared/USER.md)): installed as global `CLAUDE.md` / `AGENTS.md`. My model routing, brief rules, skills index, permissions, and git/engineering conventions.
-- **Skills**: 8 core workflows (`code`, `frontend`, `writing`, `motion`, `performance`, `security`, `growth`, `media`) plus 49 specialist modules loaded only when a workflow needs them.
+- **Skills**: 8 core workflows (`code`, `frontend`, `writing`, `motion`, `performance`, `security`, `growth`, `media`) plus 41 specialist modules loaded only when a workflow needs them.
 
 Most installed files are symlinks back to this clone (for example, `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` both resolve to `home/shared/USER.md`), so `git pull` updates them immediately. Generated prompts (Gemini, Antigravity, Hermes) just need a quick refresh ([Updating](docs/setup.md#updating)).
 
@@ -29,7 +29,7 @@ Add `source ~/.beast/beast.zsh` to `~/.zshrc` for the shell shortcuts (`c` for C
 
 `USER.md` is my personal setup: it routes to my models, gives agents standing permission to commit, push, open PRs, and deploy, and `c` runs Claude Code with permission prompts off (`bypassPermissions`). Edit `USER.md` and `home/shell/beast.zsh` to match how you actually work ([Make it yours](docs/setup.md#make-it-yours)).
 
-Beast makes zero network calls and adds ~4,700 tokens of session-start context.
+Beast makes zero network calls and adds ~3,300 tokens of session-start context.
 
 ## Beast + Jevis
 
