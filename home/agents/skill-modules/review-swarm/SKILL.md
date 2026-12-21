@@ -18,6 +18,7 @@ Review the selected change with independent judgment when the task and runtime p
 - Never post raw reviewer output to GitHub.
 - Every accepted item ends as `actionable`, `nit`, or `ambiguous`.
 - Classify actionable items by demonstrated impact. Fix them when the user requested fixes; severity does not determine whether a claim is true.
+- Cap review/fix loops (typically 2–3 rounds) and reject uncalibrated low-confidence or theoretical nitpicks lacking empirical proof or concrete code evidence—never blindly implement every review suggestion (prevents review-driven bloat, especially on literal executors like Neon). Prefer prototyping or empirical verification over adversarial review of abstract plans.
 - Do not pause for ambiguous items while independent work remains.
 - Never touch unrelated user work. A correct root-cause fix may edit files that
   were not in the original diff.

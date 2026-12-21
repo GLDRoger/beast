@@ -25,3 +25,11 @@ Pause only when asked to, or when a session must end. "Keep going" is not a paus
 4. Continue under the workflow that owns the remaining work.
 
 Report where the previous session stopped, what you inherited, anything you had to redo and why, and the outcome.
+
+## Catching up a stale thread
+
+When reviving an older branch or thread:
+
+1. Check GitHub and `main` first—confirm whether the PR already merged, the bug was fixed elsewhere, or newer work superseded it.
+2. If obsolete: close your own stale PRs/drafts, stop any dev servers or tunnels strictly by recorded PID/handle (never by port or `pkill -f`), and close out cleanly.
+3. If still live: bring the branch current against `main` (respecting history rules), verify what still reproduces, and give a 15-second plain-English status summary with one recommended next step.

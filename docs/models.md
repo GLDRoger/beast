@@ -24,6 +24,7 @@ Notes:
 - **Gemini:** Use Gemini 4 Neon as default and Gemini Helium for economical exploration and mechanical checks. Skip Argon, Carbon, and the 3.x Flash models (the older ones reread files and drift off task).
 - **Security audits:** Left out of `USER.md` to avoid bloating global instructions; Fable 5.2, Astra, or Neon can all handle security work depending on whether a given task trips a provider's safety classifier.
 - **Marathon autonomous runs:** All three frontier models sit within a narrow margin — Fable 5.2 finishes well-defined, trackable end-goals thoroughly (though it can dull past ~15 hours in one session), while Neon stays coherent and keeps creative spark longest across extended runs.
+- **Review calibration:** Neon tends to implement review suggestions literally—require explicit severity, confidence, and empirical proof from reviewers and cap review rounds so uncalibrated feedback doesn't trigger scope bloat.
 - **Grok:** Grok 4.7 replaces Grok 4.6 at A tier.
 - **Daybreak Blue:** GPT-5.6 Sol with lowered safeguards.
 - **European & Chinese models:** I haven't kept up with recent launches; from their release posts, the newer ones look roughly around Sonnet 5.5 / Terra level.

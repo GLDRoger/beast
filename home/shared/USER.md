@@ -56,12 +56,12 @@ Still ask before (unless explicitly requested): deleting/overwriting files outsi
 
 ## Engineering
 
-- Preserve user-owned files, data, credentials, and unrelated/other-agent edits. Keep secrets out of code, logs, prompts, and replies.
+- Preserve user-owned files, data, credentials, and unrelated/other-agent edits. Never mutate live user installs or production DBs (copy to an isolated path first), and never kill processes by pattern (`pkill -f`, `pgrep | kill`)—stop only captured PIDs or verified port owners. Keep secrets out of code, logs, prompts, and replies.
 - Use `rg`, `fd`, `ast-grep`, and `jq`/`yq`; keep command output bounded.
 - macOS zsh + BSD tools: `sed -i ''`; use functions instead of word-split command variables.
 - Past ~500 lines, check if a file mixes responsibilities and split only if clearer.
 - Vet new dependencies for necessity, provenance, and maintenance; read docs for the installed version.
-- Git: Conventional Commits; `gh` for GitHub; commit as you go on the default branch unless asked to branch; keep secrets and `.env` uncommitted. Short PRs: **Why**, **How**, **Tests**. Ship multi-PR work as GitHub PR stacks whenever changes split into reviewable layers. Include before-and-after screenshots with brief captions on frontend PRs.
+- Git: Conventional Commits; `gh` for GitHub; commit as you go on the default branch unless asked to branch; keep secrets and `.env` uncommitted. Short PRs: **Why**, **How**, **Tests**. Ship multi-PR work as GitHub PR stacks whenever changes split into reviewable layers. Include before-and-after screenshots with brief captions on frontend PRs (and short video/recordings for motion or timing changes).
 - Deploying: ask target environment and cloud specifics (accounts, regions, quotas, credits); report quotas, disk, cache, or spend limits immediately.
 - AI-embedded apps: ask about caching and economical vs. balanced models before picking.
 - Return requested prompts in fenced Markdown.

@@ -33,7 +33,7 @@ Use these only when the brief or subject specifically calls for them:
 
 ## Open direction: plan, check, build
 
-Before coding a fresh direction, sketch: **Color** (4–6 named hexes), **Type** (families + roles), **Layout** (1 sentence + ASCII wireframe), **Principles** (subject-specific traits). Revise anything generic before building; open web pages with the most characteristic artifact of the subject's world.
+Before coding a fresh direction, sketch: **Color** (4–6 named hexes), **Type** (families + roles), **Layout** (1 sentence + ASCII wireframe), **Principles** (subject-specific traits). Revise anything generic before building; open web pages with the most characteristic artifact of the subject's world. For wide-open exploration before committing to ship, list the obvious defaults and ignore them—build 2–3 rough throwaway prototypes as far apart as possible behind one switcher to mine unexpected shapes, then tighten the winner to production quality.
 
 ## Words
 
