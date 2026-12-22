@@ -21,7 +21,7 @@ cd <project> && AGENT_CALL_DEPTH=1 claude -p --model claude-opus-5-6 --effort hi
   --output-format json < "$W/brief.md" > "$W/result.json"
 ```
 
-- Specialists per USER.md: `--model claude-opus-5-6` (visual design & peer review) or `--model claude-fable-5-2` (difficult judgment, direction & escalation), all `--effort high`.
+- Specialist per USER.md: `--model claude-opus-5-6 --effort high` (visual design, difficult judgment, direction, escalation & peer review).
 - Keep `--system-prompt-file` so headless Claude loads Beast.
 - Answer is `jq -r .result`; check `.is_error` and `.permission_denials`; resume with `claude -p --resume <session_id> --output-format json < "$W/followup.md"`.
 - Read-only: `--disallowedTools Edit Write MultiEdit NotebookEdit`. Blocked edits: `--permission-mode bypassPermissions`.

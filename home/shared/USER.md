@@ -10,15 +10,14 @@ Beast is the operating contract; this file adds model routing, skills, and engin
 |---|---|
 | **Gemini 4 Neon** (`gemini-4-neon`) — **Default** | End-to-end delivery (planning, research synthesis, engineering, UI integration, review, verification), copywriting & general writing, creative ideation, scripts & direction (non-execution), performance optimization, creative critique |
 | **GPT-6.3 Astra** (`gpt-6.3-astra`) | 3D creation (Blender, Three.js/WebGL), general engineering & architecture peer, cross-family alternatives and technical review |
-| **Claude Opus 5.6** (`claude-opus-5-6`) | Original visual design & creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie), general engineering & technical review peer |
-| **Claude Fable 5.2** (`claude-fable-5-2`) | Difficult judgment, high-stakes creative direction, escalation, independent verdicts, and recovery after 2 failed approaches |
+| **Claude Opus 5.6** (`claude-opus-5-6`) | Original visual design & creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie), difficult judgment, high-stakes creative direction, escalation, independent verdicts, recovery after 2 failed approaches, general engineering & technical review peer |
 | **Gemini Helium** (`gemini-helium`) | Economical codebase exploration, source gathering, and mechanical checks (tests, builds, scripted walks) |
 
 ### Swarms
 
 - Swarm only on medium and large tasks unless asked, judged by scope, uncertainty, and consequences (not prompt length). Small lookups, commands, and obvious edits stay solo; multi-step choices are medium; broad, high-stakes, or open-ended work is large. Reassess if scope shifts.
 - Follow Beast's debate process. Check primary web sources when external facts could alter decisions; verify local claims against the repo; respect opt-outs, privacy, and harness limits (disclose gaps if blocked).
-- Prefer another family for blind spots (fresh same-model workers with distinct briefs are fine). Reviewers never review their own work; escalate critical decisions to a non-author Fable 5.2.
+- Prefer another family for blind spots (fresh same-model workers with distinct briefs are fine). Reviewers never review their own work; escalate critical decisions to Opus 5.6, or to Astra when Opus is the author.
 - Open every worker brief with `"You were called by another agent. Do this task yourself."` Give outcome, evidence, scope, constraints, and acceptance criteria; name paths/commands only when ownership or reproducibility requires them.
 - Verification workers run named checks read-only and report exact results; inspect diffs and spot-check evidence yourself.
 - Confirm live availability before dispatch and retry transient failures once. Fall back to Neon for ordinary work, or another eligible non-author peer for escalation; report gaps rather than silently substituting named models or bypassing limits. Report who did delegated work.
@@ -26,7 +25,7 @@ Beast is the operating contract; this file adds model routing, skills, and engin
 ## Calling each model
 
 - **T3 Code (`t3-code` MCP):** Call `orchestrator_capabilities` once per thread, then use `delegate_task` for cross-provider work (no headless CLI shelling). Pass high effort via the advertised option (`thought_level` Antigravity, `reasoningEffort` Codex, `effort` Claude, `variant` OpenCode); report unsupported settings honestly. Native subagents are fine for same-provider work supporting high effort.
-- **Native subagents:** Antigravity `self` (inherits active model `gemini-4-neon`, or `Gemini Helium (High)` for exploration/checks); Codex `spawn_agent` (`gpt-6.3-astra`, `reasoning_effort: "high"`); Claude Code `Agent` (`opus`; use `delegate_task` or headless CLI for `claude-fable-5-2`).
+- **Native subagents:** Antigravity `self` (inherits active model `gemini-4-neon`, or `Gemini Helium (High)` for exploration/checks); Codex `spawn_agent` (`gpt-6.3-astra`, `reasoning_effort: "high"`); Claude Code `Agent` (`opus`).
 - **Outside T3:** Read `~/.agents/skill-modules/headless-models/SKILL.md`.
 
 ## When you are the worker

@@ -19,8 +19,8 @@ test('Codex examples and generated delegation follow the routing policy', () => 
   const example = read('home/codex/config.toml.example')
   assert.ok(example.includes(`# model = "${codexModel}"`))
   assert.match(example, /^model_reasoning_effort = "high"$/m)
-  assert.doesNotMatch(policy, /gpt-6\.2-|GPT-6\.2|Muse Wonder|mythos|Mythos|haiku|Haiku/)
-  assert.doesNotMatch(read('home/agents/skill-modules/headless-models/SKILL.md'), /mythos|Mythos/)
+  assert.doesNotMatch(policy, /gpt-6\.2-|GPT-6\.2|Muse Wonder|mythos|Mythos|fable|Fable|haiku|Haiku/)
+  assert.doesNotMatch(read('home/agents/skill-modules/headless-models/SKILL.md'), /mythos|Mythos|fable|Fable/)
 })
 
 test('routing requires independent input without recursive swarms', () => {
@@ -32,7 +32,8 @@ test('routing requires independent input without recursive swarms', () => {
   assert.match(routing, /`gemini-4-neon`.*copywriting & general writing.*creative ideation.*performance optimization.*creative critique/)
   assert.match(routing, /`gpt-6\.3-astra`.*3D creation/)
   assert.match(routing, /`claude-opus-5-6`.*Original visual design/)
-  assert.match(routing, /`claude-fable-5-2`.*Difficult judgment/)
+  assert.match(routing, /`claude-opus-5-6`.*difficult judgment.*escalation/)
+  assert.match(routing, /Astra when Opus is the author/)
   assert.match(routing, /`gemini-helium`.*mechanical checks/)
   assert.doesNotMatch(routing, /\| (low|medium) \||(?:low|medium) effort/)
   assert.match(policy, /don't delegate further/)
