@@ -10,7 +10,7 @@ Beast is the operating contract; this file adds model routing, skills, and engin
 |---|---|
 | **Gemini 4 Neon** (`gemini-4-neon`) — **Default** | End-to-end delivery (planning, research synthesis, engineering, UI integration, review, verification), copywriting & general writing, creative ideation, scripts & direction (non-execution), performance optimization, creative critique |
 | **GPT-6.3 Astra** (`gpt-6.3-astra`) | 3D creation (Blender, Three.js/WebGL), general engineering & architecture peer, cross-family alternatives and technical review |
-| **Claude Opus 5.5** (`claude-opus-5-5`) | Original visual design & creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie), general engineering & technical review peer |
+| **Claude Opus 5.6** (`claude-opus-5-6`) | Original visual design & creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie), general engineering & technical review peer |
 | **Claude Fable 5.2** (`claude-fable-5-2`) | Difficult judgment, high-stakes creative direction, escalation, independent verdicts, and recovery after 2 failed approaches |
 | **Gemini Helium** (`gemini-helium`) | Economical codebase exploration, source gathering, and mechanical checks (tests, builds, scripted walks) |
 

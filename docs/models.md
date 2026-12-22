@@ -1,8 +1,8 @@
 # Coding models
 
-[USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 21, 2026.
+[USER.md](../home/shared/USER.md#model-routing) is the routing policy shared by the installed harnesses. The tier list below records preferences, not fallback order or measured benchmark results. Updated December 22, 2026.
 
-Gemini 4 Neon owns end-to-end delivery at high effort — including copywriting and general writing, creative ideation, scripts and direction (non-execution), performance optimization, and creative critique. Small tasks stay solo; medium tasks get an independent challenge; large tasks get competing approaches and a fresh final review. Use high effort for all workers, including Gemini Helium. GPT-6.3 Astra and Claude Opus 5.5 are general engineering and technical review peers; split original visual design and creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie) to Opus 5.5 and 3D creation (Blender, Three.js/WebGL) to GPT-6.3 Astra. A standard settings page with an API stays with Neon. For a new visual identity, Neon ideates (or Fable 5.2 sets high-stakes creative direction), Opus 5.5 executes the visual design, Neon integrates and critiques the rendered result, and Astra owns any 3D assets or scenes. Gemini Helium collects evidence and runs mechanical checks; Neon evaluates the evidence and finishes the work. For difficult judgment, escalation, or an independent verdict, use Claude Fable 5.2 (Mythos 5.2 stays in the tier list below, not active routing).
+Gemini 4 Neon owns end-to-end delivery at high effort — including copywriting and general writing, creative ideation, scripts and direction (non-execution), performance optimization, and creative critique. Small tasks stay solo; medium tasks get an independent challenge; large tasks get competing approaches and a fresh final review. Use high effort for all workers, including Gemini Helium. GPT-6.3 Astra and Claude Opus 5.6 are general engineering and technical review peers; split original visual design and creative execution (UI aesthetics, 2D motion/scroll choreography, canvas films, Lottie) to Opus 5.6 and 3D creation (Blender, Three.js/WebGL) to GPT-6.3 Astra. A standard settings page with an API stays with Neon. For a new visual identity, Neon ideates (or Fable 5.2 sets high-stakes creative direction), Opus 5.6 executes the visual design, Neon integrates and critiques the rendered result, and Astra owns any 3D assets or scenes. Gemini Helium collects evidence and runs mechanical checks; Neon evaluates the evidence and finishes the work. For difficult judgment, escalation, or an independent verdict, use Claude Fable 5.2 (Mythos 5.2 stays in the tier list below, not active routing).
 
 Check the live model catalog before delegation. After changing the default, update the CLI examples, run `npm test`, and refresh installed guidance with `beast delegation`. Check project defaults separately: instruction files do not select a thread's starting model.
 
@@ -10,9 +10,9 @@ Check the live model catalog before delegation. After changing the default, upda
 
 | Tier | Models |
 |---|---|
-| SSS | GPT-6.3 Astra, Claude Opus 5.5, Claude Mythos 5.2, Claude Fable 5.2, Gemini 4 Neon |
+| SSS | Claude Opus 5.6, GPT-6.3 Astra, Claude Mythos 5.2, Claude Fable 5.2, Gemini 4 Neon |
 | SS | GPT-6.2 Sol, GPT-6.2 Astra, Muse Wonder Full |
-| S | GPT-6.1 Sol, GPT-6 Astra |
+| S | Claude Sonnet 5.6, GPT-6.1 Sol, GPT-6 Astra |
 | A+ | Gemini Helium, Claude Haiku 5.5, Claude Sonnet 5.5, GPT-6 Luna, Muse Wonder, GPT-6.1 Terra |
 | A | Grok 4.7, Claude Fable 5.1, Claude Mythos 5.1, GPT-6 Sol, Claude Opus 5, Claude Fable 5, GPT-5.6 Sol, Daybreak Blue, Kimi K3, Qwen3.8 Max 0902, GLM-5.3 Flash, DeepSeek V4.1 Flash, Hy-4 Preview |
 | B | Muse Spark 1.3, GPT-5.6 Terra, Qwen3.8-Flash-Next, GLM-5.3, Claude Sonnet 5 |

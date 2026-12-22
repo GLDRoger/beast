@@ -16,12 +16,12 @@ Every call follows the same pattern:
 **Claude Code (from Codex, Grok, Gemini, or Muse):**
 
 ```sh
-cd <project> && AGENT_CALL_DEPTH=1 claude -p --model claude-opus-5-5 --effort high \
+cd <project> && AGENT_CALL_DEPTH=1 claude -p --model claude-opus-5-6 --effort high \
   --system-prompt-file ~/.claude/BEAST.v2.md \
   --output-format json < "$W/brief.md" > "$W/result.json"
 ```
 
-- Specialists per USER.md: `--model claude-opus-5-5` (visual design & peer review) or `--model claude-fable-5-2` (difficult judgment, direction & escalation), all `--effort high`.
+- Specialists per USER.md: `--model claude-opus-5-6` (visual design & peer review) or `--model claude-fable-5-2` (difficult judgment, direction & escalation), all `--effort high`.
 - Keep `--system-prompt-file` so headless Claude loads Beast.
 - Answer is `jq -r .result`; check `.is_error` and `.permission_denials`; resume with `claude -p --resume <session_id> --output-format json < "$W/followup.md"`.
 - Read-only: `--disallowedTools Edit Write MultiEdit NotebookEdit`. Blocked edits: `--permission-mode bypassPermissions`.

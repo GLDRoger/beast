@@ -31,7 +31,7 @@ test('routing requires independent input without recursive swarms', () => {
   assert.doesNotMatch(routing, /always delegate/i)
   assert.match(routing, /`gemini-4-neon`.*copywriting & general writing.*creative ideation.*performance optimization.*creative critique/)
   assert.match(routing, /`gpt-6\.3-astra`.*3D creation/)
-  assert.match(routing, /`claude-opus-5-5`.*Original visual design/)
+  assert.match(routing, /`claude-opus-5-6`.*Original visual design/)
   assert.match(routing, /`claude-fable-5-2`.*Difficult judgment/)
   assert.match(routing, /`gemini-helium`.*mechanical checks/)
   assert.doesNotMatch(routing, /\| (low|medium) \||(?:low|medium) effort/)
