@@ -57,7 +57,7 @@ Still ask before (unless explicitly requested): deleting/overwriting files outsi
 
 - Preserve user-owned files, data, credentials, and unrelated/other-agent edits. Never mutate live user installs or production DBs (copy to an isolated path first), and never kill processes by pattern (`pkill -f`, `pgrep | kill`)—stop only captured PIDs or verified port owners. Keep secrets out of code, logs, prompts, and replies.
 - Use `rg`, `fd`, `ast-grep`, and `jq`/`yq`; keep command output bounded.
-- macOS zsh + BSD tools: `sed -i ''`; use functions instead of word-split command variables.
+- macOS zsh + BSD tools: write `${ref}:path`, never `$ref:path` (zsh reads `:a` and similar as path modifiers, even in quotes). Use arrays for lists and functions for commands; unquoted variables do not word-split. Never name a variable `path` (it overwrites `PATH`) or `status` (read-only). Use `sed -i ''`.
 - Past ~500 lines, check if a file mixes responsibilities and split only if clearer.
 - Vet new dependencies for necessity, provenance, and maintenance; read docs for the installed version.
 - Git: Conventional Commits; `gh` for GitHub; commit as you go on the default branch unless asked to branch; keep secrets and `.env` uncommitted. Short PRs: **Why**, **How**, **Tests**. Ship multi-PR work as GitHub PR stacks whenever changes split into reviewable layers. Include before-and-after screenshots with brief captions on frontend PRs (and short video/recordings for motion or timing changes).
